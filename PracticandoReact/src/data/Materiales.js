@@ -13,7 +13,7 @@ Los identificadores deberán ser únicos y mantenerse estables.
 
 */ 
 export const categorias = ["Carton", "Madera", "Tela", "Plastico"];
-
+ 
 export const materialesIniciales = [
   {
     id: "mat-01",

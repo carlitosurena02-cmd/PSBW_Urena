@@ -3,10 +3,71 @@ import "./App.css";
 import { materialesIniciales } from "./data/Materiales";
 import Encabezado from "./components/Encabezado";
 import ListaMateriales from "./components/ListaMateriales";
+import { normalizarTexto, estaDisponible } from "./utils/Materiales";
+import Filtros from "./components/Filtros";
+import FormularioMaterial from "./components/FormularioMaterial";
 
 export default function App() {
-  
-  const [materiales, setMateriales] = useState(materialesIniciales);
+    
+    const [materiales, setMateriales] = useState(materialesIniciales);
+    const [mensaje, setMensaje] = useState({ texto: "", tipo: "" });
+    const [busqueda, setBusqueda] = useState("");
+    const [categoriaFiltro, setCategoriaFiltro] = useState("Todas");
+    const [soloDisponibles, setSoloDisponibles] = useState(false);
+
+    
+    const registrarMaterial = (datos) => {
+    const nombre = datos.nombre.trim();
+    const descripcion = datos.descripcion.trim();
+    const categoria = datos.categoria.trim();
+    const ubicacion = datos.ubicacion.trim();
+
+    // Campos vacios o con solo espacios (trim los deja en "")
+    if (!nombre || !descripcion || !categoria || !ubicacion) {
+      setMensaje({ texto: "Todos los campos son obligatorios y no pueden contener solo espacios.", tipo: "error" });
+      return false;
+    }
+
+    // Duplicado: mismo nombre y misma ubicacion, sin importar mayusculas ni espacios
+    const duplicado = materiales.find(
+      (m) =>
+        normalizarTexto(m.nombre) === normalizarTexto(nombre) &&
+        normalizarTexto(m.ubicacion) === normalizarTexto(ubicacion)
+    );
+
+    if (duplicado) {
+      setMensaje({ texto: `Ya existe "${duplicado.nombre}" en "${duplicado.ubicacion}".`, tipo: "error" });
+      return false;
+    }
+
+    const nuevo = {
+      id: "mat-" + Date.now(),
+      nombre,
+      descripcion,
+      categoria,
+      ubicacion,
+      reservado: false
+    };
+
+    setMateriales([...materiales, nuevo]);
+    setMensaje({ texto: `Material "${nombre}" registrado correctamente.`, tipo: "exito" });
+    return true;
+  };
+
+
+  const materialesFiltrados = materiales.filter((m) => {
+    const coincideNombre = normalizarTexto(m.nombre).includes(normalizarTexto(busqueda));
+    const coincideCategoria = categoriaFiltro === "Todas" || m.categoria === categoriaFiltro;
+    const coincideDisponible = !soloDisponibles || estaDisponible(m);
+    return coincideNombre && coincideCategoria && coincideDisponible;
+  });
+
+  const limpiarFiltros = () => {
+    setBusqueda("");
+    setCategoriaFiltro("Todas");
+    setSoloDisponibles(false);
+  };
+
 
   return (
     <div className="app">
@@ -14,12 +75,23 @@ export default function App() {
 
       <div className="contenido">
         <aside className="columna">
-          
+          {<FormularioMaterial onRegistrar={registrarMaterial} mensaje={mensaje} />}
         </aside>
 
         <main className="columna-principal">
-         
-          <ListaMateriales materiales={materiales} />
+
+          <Filtros
+            busqueda={busqueda}
+            setBusqueda={setBusqueda}
+            categoriaFiltro={categoriaFiltro}
+            setCategoriaFiltro={setCategoriaFiltro}
+            soloDisponibles={soloDisponibles}
+            setSoloDisponibles={setSoloDisponibles}
+            onLimpiar={limpiarFiltros}
+          />
+
+          <ListaMateriales materiales={materialesFiltrados} />
+          
         </main>
 
         <aside className="columna">
