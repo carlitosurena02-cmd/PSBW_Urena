@@ -1,4 +1,3 @@
-import { useState } from "react";
 import "./App.css";
 import { materialesIniciales } from "./data/Materiales";
 import Encabezado from "./components/Encabezado";
@@ -7,22 +6,34 @@ import { normalizarTexto, estaDisponible } from "./utils/Materiales";
 import Filtros from "./components/Filtros";
 import FormularioMaterial from "./components/FormularioMaterial";
 import DetalleMaterial from "./components/DetalleMaterial";
+import Resumen from "./components/Resumen";
+import { useState, useEffect } from "react";
+
+const CLAVE_STORAGE = "segunda-vida-materiales";
 
 export default function App() {
-    
-    const [materiales, setMateriales] = useState(materialesIniciales);
+    const guardado = localStorage.getItem(CLAVE_STORAGE);
+    const inicial = guardado === null ? materialesIniciales : JSON.parse(guardado);
+
+    const [materiales, setMateriales] = useState(inicial);
     const [mensaje, setMensaje] = useState({ texto: "", tipo: "" });
     const [busqueda, setBusqueda] = useState("");
     const [categoriaFiltro, setCategoriaFiltro] = useState("Todas");
     const [soloDisponibles, setSoloDisponibles] = useState(false);
     const [idSeleccionado, setIdSeleccionado] = useState(null);
 
+
+    useEffect(() => {
+      localStorage.setItem(CLAVE_STORAGE, JSON.stringify(materiales));
+    }, [materiales]);
     
+
     const registrarMaterial = (datos) => {
     const nombre = datos.nombre.trim();
     const descripcion = datos.descripcion.trim();
     const categoria = datos.categoria.trim();
     const ubicacion = datos.ubicacion.trim();
+
 
     // Campos vacios o con solo espacios (trim los deja en "")
     if (!nombre || !descripcion || !categoria || !ubicacion) {
@@ -82,6 +93,18 @@ export default function App() {
     setMateriales(actualizados);
   };
 
+  const total = materiales.length;
+  const disponibles = materiales.filter(estaDisponible).length;
+  const reservados = total - disponibles;
+  const resultados = materialesFiltrados.length;
+
+
+  const restablecerDatos = () => {
+    setMateriales(materialesIniciales);
+    limpiarFiltros();
+    setIdSeleccionado(null);
+    setMensaje({ texto: "", tipo: "" });
+  };
 
   return (
     <div className="app">
@@ -89,7 +112,19 @@ export default function App() {
 
       <div className="contenido">
         <aside className="columna">
-          {<FormularioMaterial onRegistrar={registrarMaterial} mensaje={mensaje} />}
+          <FormularioMaterial onRegistrar={registrarMaterial} mensaje={mensaje} />
+
+          <Resumen
+            total={total}
+            disponibles={disponibles}
+            reservados={reservados}
+            resultados={resultados}
+          />
+
+          <button type="button" className="restablecer" onClick={restablecerDatos}>
+            Restablecer datos iniciales
+          </button>
+
         </aside>
 
         <main className="columna-principal">

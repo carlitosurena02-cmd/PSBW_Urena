@@ -1,6 +1,18 @@
 Incluye instrucciones para instalar las dependencias y ejecutar el proyecto. 
 
-Etsplicacion
+Requisitos: Node.js 20.19+ o 22.12+.
+
+Clonar el repositorio y entrar a la carpeta del proyecto:
+git clone https://github.com/carlitosurena02-cmd/PSBW_Urena.git
+cd PracticandoReact
+
+Instalar dependencias:
+npm install
+
+Ejecutar en modo desarrollo:
+npm run dev
+
+Abrir la dirección que muestra la terminal.
 
 ____________________________________________________________________________________________
 
@@ -158,28 +170,68 @@ ________________________________________________________________________________
 Ejercicio 7:
 
 1. ¿Qué hace esta funcionalidad y en qué archivos está?
+
+    Muestra el total de materiales, cuantos estan disponibles, cuantos reservados y cuantos aparecen al filtrar, esto se encuentra en el archivo "Resumen" y los calculos en app
+
 2. ¿Qué conceptos utilizaste?
+
+    filter, length, props
+
 3. ¿Qué datos recibe y qué resultado produce?
+
+    recibe la lista de materiales, la lista filtrada, cuenta el total, los reservados y los resultados con la lista filtrada, los numeros no se guardan, se vuelven a contar cada vez que algo cambia asi siempre concuerdan al registrar, reservar o filtrar
+
 4. ¿Qué dificultad encontraste y cómo la resolviste?
+
+    puse las cuentas del resumen dentro de la funcion registrar y la pagina me marcaba que total no existia ;V, lei lo que me decia visual y nomas no asi que le pregunte a la IA
+
 5. ¿Utilizaste inteligencia artificial? Responde Sí o No.
 
+    Si, use la IA para solucionar el problema del total porque no encontraba lo que era y me explico porque daba error
 ____________________________________________________________________________________________
 
 Ejercicio 8:
 
 1. ¿Qué hace esta funcionalidad y en qué archivos está?
+
+    Guarda los materiales en el navegador para que no se pierdan al recargar la pagina, y teiene un boton para regresar todo a la normalidad osea los 6 materiales originales, esto va todo en app
+
 2. ¿Qué conceptos utilizaste?
+
+    localStorage, JSON.stringify, JSON.parse, useEffect y useState.
+
 3. ¿Qué datos recibe y qué resultado produce?
+
+    Cuando inicio la app revisa si hay materiales guardados, si hay los usa y si no usa los 6 iniciales, cada vez que reservas o liberas el useEffect guarda la lista, el boton "restablecer" regresa los 6 materiales disponibles, quita los agregados
+
 4. ¿Qué dificultad encontraste y cómo la resolviste?
+
+    Habia escrito el clave_storage dos veces y me daba error, me puse a buscar que era hasta que me di cuenta de ese error
+
 5. ¿Utilizaste inteligencia artificial? Responde Sí o No.
 
+    Si, use la IA para acomodar el orden del codigo y entender los errores, por lo que me dijo funciona asi, primero abre la app y busca lo guardado y con eso arranca la lista y el useeffect vuelve a guardar cada vez que la lista cambia 
 ____________________________________________________________________________________________
 
 Explicacion de las preguntas
 
 • Qué información llega mediante props y cuál se conserva en estado.
+
+    El estado esta en app y ahi se guara la lista de materiales, lo que escribes en la busqueda, la categoria, el material que aparece en el detalle y por los props les llega a los demas componentes lo que tienen que mostrar, como el material de cada tarjeta, la lista filtrada o los totales
+
 • Por qué filtrar no debe eliminar materiales del arreglo original.
+
+    Si borro la lista original al eliminar los filtros ya no se recuperaria toda la informacion que tenia
+
 • Por qué actualizar el estado requiere crear nuevos arreglos u objetos.
+
+    React se da cuenta de un cambio cuando la lista o el objeto es nuevo, si solo cambio algo dentro de la misma lista no lo notaria y por ende no se actualizaria
+
 • Qué hace el useEffect de persistencia y de qué depende.
+
+    Guarda la lista de materiales en el navegador, depende de la lista de materiales porque se ejecuta cuando se abre la app y cuando se cambia la lista
+
 • Por qué esta aplicación puede cambiar su interfaz sin recargar y por qué eso no significa que tenga un
 servidor propio.
+
+    React cambia solo las partes de la pagina que se tienen que cambiar y vite solo sirve para correr el proyecto mientras lo estoy haciendo, en ningun momento hay un servidor con base de datos
