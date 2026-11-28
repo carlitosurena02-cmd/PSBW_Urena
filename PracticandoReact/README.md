@@ -111,21 +111,48 @@ ________________________________________________________________________________
 Ejercicio 5: 
 
 1. ¿Qué hace esta funcionalidad y en qué archivos está?
+
+    Cuando le das "Ver detalle" a una tarjeta, se muestran todos los datos de ese material en la seccion de la derecha, y con "Cerrar detalle" se quita. Esta en DetalleMaterial, el boton esta en TarjetaMaterial y la busqueda App
+
 2. ¿Qué conceptos utilizaste?
+
+    useState, find, props, pasar funciones por props y mostrar cosas distintas segun una condicion
+
 3. ¿Qué datos recibe y qué resultado produce?
+
+    Recibe el id del material al que le diste "detalle" y luego con find busca ese material en la lista completa y muestra sus datos
+
 4. ¿Qué dificultad encontraste y cómo la resolviste?
+
+    Al hacer el detalle me salio un error porque en algunos archivos importaba "Materiales# con mayuscula y se me fue uno con minuscula 
+    me puse a buscar el error hasta que lo encontre y cambie la letra 
+
 5. ¿Utilizaste inteligencia artificial? Responde Sí o No.
 
+    Sí, la use para armar los tres casos del detalle, lo que hace es que al darle clic se guarda solo el id del material, y la app busca con find el material completo para mostrarlo, asi siempre se ve la informacion mas actual
 ____________________________________________________________________________________________
 
 Ejercicio 6: 
 
 1. ¿Qué hace esta funcionalidad y en qué archivos está?
+
+    Se le agrega el boton de reservar a cada tarjeta para reservarlo si esta disponible y pasa a liberar si ya esta reservado, el boton lo puse en "TarjetaMaterial" y la funcionalidad en app
+
 2. ¿Qué conceptos utilizaste?
+
+    map, spread (los tres puntos), useState, ternario y pasar funciones por props.
+
 3. ¿Qué datos recibe y qué resultado produce?
+
+    Recibe el id del material, luego con el map hace una lista nueva donde ese material se copia con spread y lo unico que cambia es si esta reservado o no
+
 4. ¿Qué dificultad encontraste y cómo la resolviste?
+
+    No entendia porque no se podia cambiar directo el material con material,reservado = true, le pregunte a la IA y me dijo que react no se da cuenta del cambio de esa manera y por eso la pantalla no se actualiza
+
 5. ¿Utilizaste inteligencia artificial? Responde Sí o No.
 
+    Si, use la IA para apoyarme con saber como cambiar un solo material sin modificarlo directamente, lo que me dio funiona mas o menos asi, al darle al boton se arma una lista nueva igual a la anterior pero con ese material cambiado 
 ____________________________________________________________________________________________
 
 Ejercicio 7:

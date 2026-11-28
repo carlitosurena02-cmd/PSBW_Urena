@@ -6,6 +6,7 @@ import ListaMateriales from "./components/ListaMateriales";
 import { normalizarTexto, estaDisponible } from "./utils/Materiales";
 import Filtros from "./components/Filtros";
 import FormularioMaterial from "./components/FormularioMaterial";
+import DetalleMaterial from "./components/DetalleMaterial";
 
 export default function App() {
     
@@ -14,6 +15,7 @@ export default function App() {
     const [busqueda, setBusqueda] = useState("");
     const [categoriaFiltro, setCategoriaFiltro] = useState("Todas");
     const [soloDisponibles, setSoloDisponibles] = useState(false);
+    const [idSeleccionado, setIdSeleccionado] = useState(null);
 
     
     const registrarMaterial = (datos) => {
@@ -68,6 +70,18 @@ export default function App() {
     setSoloDisponibles(false);
   };
 
+  const materialSeleccionado = materiales.find((m) => m.id === idSeleccionado);
+
+  const cambiarReserva = (id) => {
+    const actualizados = materiales.map((m) => {
+      if (m.id === id) {
+        return { ...m, reservado: !m.reservado };
+      }
+      return m;
+    });
+    setMateriales(actualizados);
+  };
+
 
   return (
     <div className="app">
@@ -90,12 +104,22 @@ export default function App() {
             onLimpiar={limpiarFiltros}
           />
 
-          <ListaMateriales materiales={materialesFiltrados} />
-          
+          <ListaMateriales
+            materiales={materialesFiltrados}
+            onVerDetalle={setIdSeleccionado}
+            onCambiarReserva={cambiarReserva}
+          />
+
         </main>
 
         <aside className="columna">
-         
+
+          <DetalleMaterial
+            idSeleccionado={idSeleccionado}
+            material={materialSeleccionado}
+            onCerrar={() => setIdSeleccionado(null)}
+          />
+
         </aside>
       </div>
     </div>
