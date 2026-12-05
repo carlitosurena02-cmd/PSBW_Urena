@@ -1,0 +1,207 @@
+# Peticiones de prueba - Practicando Node, Express y SQLite3
+# Equivalente a la coleccion de Postman (ejercicios 1, 2, 3, 4, 9 y 10)
+# Los nombres de cada peticion son los mismos que en la coleccion
+# Antes de cada bloque se debe encender el servidor del ejercicio desde la carpeta PracticandoNodeExpress
+# Se puede ejecutar con la extension REST Client de VS Code (clic en "Send Request" sobre cada peticion)
+# o copiando el metodo, la URL y el cuerpo en Postman
+
+
+# =====================================================================
+# EJERCICIO 1 - node ejercicio01/server.js (puerto 3001)
+# =====================================================================
+
+### Ej01 - 01_LoteValido (esperado 200)
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{"segundos":[0,65,3661]}
+
+### Ej01 - 02_ArregloVacio (esperado 400)
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{"segundos":[]}
+
+### Ej01 - 03_LoteConInvalidos (esperado 400, indices 1, 2 y 3)
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{"segundos":[60,-1,"90",2.5]}
+
+### Ej01 - 04_SinNada (esperado 400)
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{}
+
+### Ej01 - 05_FueraDeRango (esperado 400, indice 1)
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{"segundos":[10,9007199254740992]}
+
+### Ej01 - 06_JSONMalEscrito (esperado 400)
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{"segundos":[1,2
+
+
+# =====================================================================
+# EJERCICIO 2 - node ejercicio02/server.js (puerto 3002)
+# =====================================================================
+
+### Ej02 - 01_EjemploPDF (esperado 200, cantidad 2, promedio 20.5)
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[12,18,23,30],"minimo":15,"maximo":25}
+
+### Ej02 - 02_SinCoincidencias (esperado 200, cantidad 0 y null)
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[12,18,23,30],"minimo":100,"maximo":200}
+
+### Ej02 - 03_LimitesInvertidos (esperado 400)
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[12,18,23,30],"minimo":30,"maximo":10}
+
+### Ej02 - 04_DatoTipoIncorrecto (esperado 400, indice 1)
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[12,"18",23]}
+
+### Ej02 - 05_LimiteString (esperado 400)
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[12,18,23,30],"minimo":"15"}
+
+
+# =====================================================================
+# EJERCICIO 3 - node ejercicio03/server.js (puerto 3003)
+# =====================================================================
+
+### Ej03 - 01_Correcto (esperado 200)
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{"latitud":19.18,"longitud":-96.14}
+
+### Ej03 - 02_ExtremosPermitidos (esperado 200)
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{"latitud":90,"longitud":-180}
+
+### Ej03 - 03_ErroresAmbosCampos (esperado 400, dos errores)
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{"latitud":"45","longitud":200}
+
+### Ej03 - 04_CampoFaltante (esperado 400)
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{"latitud":10}
+
+
+# =====================================================================
+# EJERCICIO 4 - node ejercicio04/server.js (puerto 3004)
+# =====================================================================
+
+### Ej04 - 01_DivisionCorrecta (esperado 200, resultado 4)
+GET http://localhost:3004/api/operaciones/division?a=12&b=3
+
+### Ej04 - 02_RaizCorrecta (esperado 200, resultado 9)
+GET http://localhost:3004/api/operaciones/raiz?valor=81
+
+### Ej04 - 03_FaltaUnParametro (esperado 400)
+GET http://localhost:3004/api/operaciones/division?a=12
+
+### Ej04 - 04_DivisionPorCero (esperado 422)
+GET http://localhost:3004/api/operaciones/division?a=12&b=0
+
+### Ej04 - 05_RaizEnNegativo (esperado 422)
+GET http://localhost:3004/api/operaciones/raiz?valor=-4
+
+### Ej04 - 06_RutaInexistente (esperado 404)
+GET http://localhost:3004/api/operaciones/potencia
+
+### Ej04 - 07_ParametroRepetido (esperado 400)
+GET http://localhost:3004/api/operaciones/division?a=12&a=4&b=3
+
+
+# =====================================================================
+# EJERCICIO 9 - node ejercicio09/server.js (puerto 3009)
+# =====================================================================
+
+### Ej09 - 01_EjemploDelPDF (esperado 200, total 3, ids 1 y 4)
+GET http://localhost:3009/api/registros?estacion=Norte&minimo=12&maximo=20&pagina=1&limite=2
+
+### Ej09 - 02_SegundaPagina (esperado 200, total 3, solo id 7)
+GET http://localhost:3009/api/registros?estacion=Norte&minimo=12&maximo=20&pagina=2&limite=2
+
+### Ej09 - 03_SinCoincidencias (esperado 200, total 0, datos vacio)
+GET http://localhost:3009/api/registros?estacion=Norte&minimo=40&maximo=50
+
+### Ej09 - 04_LimitesInvertidos (esperado 400)
+GET http://localhost:3009/api/registros?minimo=20&maximo=10
+
+### Ej09 - 05_PaginacionInvalida (esperado 400)
+GET http://localhost:3009/api/registros?limite=25
+
+### Ej09 - 06_Error500 (esperado 500)
+# Solo con el servidor iniciado sobre la copia con la tabla renombrada:
+# node material_apoyo/preparar.cjs 09 ejercicio09/registros_error.sqlite
+# (renombrar la tabla de la copia, ver README)
+# $env:DB_PATH="ejercicio09/registros_error.sqlite"; node ejercicio09/server.js
+# Al terminar: Remove-Item Env:DB_PATH
+GET http://localhost:3009/api/registros?estacion=Norte
+
+### Ej09 - 07_EstacionMinusculas (esperado 200, igual que el caso 1)
+GET http://localhost:3009/api/registros?estacion=norte&minimo=12&maximo=20&pagina=1&limite=2
+
+
+# =====================================================================
+# EJERCICIO 10 - node ejercicio10/app.cjs (puerto 3010)
+# Ejecutar en este orden sobre una base recien preparada con node ejercicio10/init.cjs
+# =====================================================================
+
+### Ej10 - 01_RegistroDeDAngelo (esperado 201)
+POST http://localhost:3010/api/etiquetas
+Content-Type: application/json
+
+{"nombre":"D'Angelo"}
+
+### Ej10 - 02_BusquedaDAngelo (esperado 200)
+GET http://localhost:3010/api/etiquetas?buscar=D%27Angelo
+
+### Ej10 - 03_NombreRepetido (esperado 409)
+POST http://localhost:3010/api/etiquetas
+Content-Type: application/json
+
+{"nombre":"D'Angelo"}
+
+### Ej10 - 04_PeticionCorrectaDespuesDeUnError (esperado 200)
+GET http://localhost:3010/api/etiquetas
+
+### Ej10 - 05_PATCHConID999 (esperado 404)
+PATCH http://localhost:3010/api/etiquetas/999
+Content-Type: application/json
+
+{"nombre":"Verde"}
+
+### Ej10 - 06_DELETEConID999 (esperado 404)
+DELETE http://localhost:3010/api/etiquetas/999
+
+### Ej10 - 07_EntradaInvalida (esperado 400)
+POST http://localhost:3010/api/etiquetas
+Content-Type: application/json
+
+{"nombre":"   "}
