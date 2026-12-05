@@ -87,12 +87,12 @@ Validaciones: cada elemento debe ser de tipo number, entero, dentro del rango de
 
 ### Capturas
 
-[Lote valido](evidencias\ejercicio01\01LoteVacio.png)
-[Arreglo vacio](evidencias\ejercicio01\02_ArregloVacio.png)
-[Lote con invalidos](evidencias\ejercicio01\03_LoteConInvalidos.png)
-[Sin nada](evidencias\ejercicio01\04_SinNada.png)
-[Fuera de rango](evidencias\ejercicio01\05_FueraDeRango.png)
-[JSON mal escrito](evidencias\ejercicio01\06_JSONMalEscrito.png)
+[Lote valido](evidencias/ejercicio01/01LoteVacio.png)
+[Arreglo vacio](evidencias/ejercicio01/02_ArregloVacio.png)
+[Lote con invalidos](evidencias/ejercicio01/03_LoteConInvalidos.png)
+[Sin nada](evidencias/ejercicio01/04_SinNada.png)
+[Fuera de rango](evidencias/ejercicio01/05_FueraDeRango.png)
+[JSON mal escrito](evidencias/ejercicio01/06_JSONMalEscrito.png)
 
 #### Dificultad encontrada
 
@@ -131,11 +131,11 @@ Validaciones: el arreglo completo se valida antes de calcular; no se aceptan tex
 
 ### Capturas
 
-[Ejemplo del PDF](evidencias\ejercicio02\01_EjemploPDF.png)
-[Sin coincidencias](evidencias\ejercicio02\02_SinCoincidencias.png)
-[Limites invertidos](evidencias\ejercicio02\03_LimitesInvertidos.png)
-[Dato de tipo incorrecto](evidencias\ejercicio02\04_DatoTipoIncorrecto.png)
-[Limite como texto](evidencias\ejercicio02\05_LimiteString.png)
+[Ejemplo del PDF](evidencias/ejercicio02/01_EjemploPDF.png)
+[Sin coincidencias](evidencias/ejercicio02/02_SinCoincidencias.png)
+[Limites invertidos](evidencias/ejercicio02/03_LimitesInvertidos.png)
+[Dato de tipo incorrecto](evidencias/ejercicio02/04_DatoTipoIncorrecto.png)
+[Limite como texto](evidencias/ejercicio02/05_LimiteString.png)
 
 #### Dificultad encontrada
 
@@ -174,10 +174,10 @@ Validaciones: un middleware propio ("validarCoordenadas") revisa el cuerpo antes
 
 ### Capturas
 
-[Valido](evidencias\ejercicio03\01_Correcto.png)
-[Extremos permitidos](evidencias\ejercicio03\02_ExtremosPermitidos.png)
-[Errores en ambos campos](evidencias\ejercicio03\03_ErroresAmbosCampos.png)
-[Falta un campo](evidencias\ejercicio03\04_CampoFaltante.png)
+[Valido](evidencias/ejercicio03/01_Correcto.png)
+[Extremos permitidos](evidencias/ejercicio03/02_ExtremosPermitidos.png)
+[Errores en ambos campos](evidencias/ejercicio03/03_ErroresAmbosCampos.png)
+[Falta un campo](evidencias/ejercicio03/04_CampoFaltante.png)
 
 #### Dificultad encontrada
 
@@ -219,13 +219,13 @@ Validaciones: las rutas estan en un "express.Router" separado del arranque. Una 
 
 ### Capturas
 
-[Division correcta](evidencias\ejercicio04\01_DivisionCorrecta.png)
-[Raiz correcta](evidencias\ejercicio04\02_RaizCorrecta.png)
-[Falta un parametro](evidencias\ejercicio04\03_FaltaUnParametro.png)
-[Division entre cero](evidencias\ejercicio04\04_DivisionPorCero.png)
-[Raiz de negativo](evidencias\ejercicio04\05_RaizEnNegativo.png)
-[Ruta inexistente](evidencias\ejercicio04\06_RutaInexistente.png)
-[Parametro repetido](evidencias\ejercicio04\07_ParametroRepetido.png)
+[Division correcta](evidencias/ejercicio04/01_DivisionCorrecta.png)
+[Raiz correcta](evidencias/ejercicio04/02_RaizCorrecta.png)
+[Falta un parametro](evidencias/ejercicio04/03_FaltaUnParametro.png)
+[Division entre cero](evidencias/ejercicio04/04_DivisionPorCero.png)
+[Raiz de negativo](evidencias/ejercicio04/05_RaizEnNegativo.png)
+[Ruta inexistente](evidencias/ejercicio04/06_RutaInexistente.png)
+[Parametro repetido](evidencias/ejercicio04/07_ParametroRepetido.png)
 
 #### Dificultad encontrada
 
@@ -265,9 +265,9 @@ Validaciones: antes de tocar la base se revisa que el arreglo no este vacio, que
 
 ### Capturas
 
-[Lote correcto](evidencias\ejercicio05\01_LoteCorrecto.png)
-[Codigo repetido](evidencias\ejercicio05\02_CodigoRepetidoRollback.png)
-[Masa invalida](evidencias\ejercicio05\03_MasaInvalida.png)
+[Lote correcto](evidencias/ejercicio05/01_LoteCorrecto.png)
+[Codigo repetido](evidencias/ejercicio05/02_CodigoRepetidoRollback.png)
+[Masa invalida](evidencias/ejercicio05/03_MasaInvalida.png)
 
 #### Dificultad encontrada
 
@@ -306,10 +306,10 @@ Validaciones: categoria y texto si vienen tienen que ser texto no vacio, pagina 
 
 ### Capturas
 
-[Ejemplo del PDF](evidencias\ejercicio06\01_EjemploPDF.png)
-[Pagina sin filas](evidencias\ejercicio06\02_PaginaSinFilas.png)
-[Paginacion invalida](evidencias\ejercicio06\03_PaginacionInvalida.png)
-[Sin coincidencias](evidencias\ejercicio06\04_SinCoincidencias.png)
+[Ejemplo del PDF](evidencias/ejercicio06/01_EjemploPDF.png)
+[Pagina sin filas](evidencias/ejercicio06/02_PaginaSinFilas.png)
+[Paginacion invalida](evidencias/ejercicio06/03_PaginacionInvalida.png)
+[Sin coincidencias](evidencias/ejercicio06/04_SinCoincidencias.png)
 
 #### Dificultad encontrada
 
@@ -350,10 +350,10 @@ Validaciones: el id tiene que ser entero positivo y el estado tiene que ser reci
 
 ### Capturas
 
-[Transicion permitida](evidencias\ejercicio07\01_TransaccionPermitida.png)
-[Transicion invalida](evidencias\ejercicio07\02_TransaccionInvvalida.png)
-[No encontrado](evidencias\ejercicio07\03_NoEncontrado.png)
-[Argumento invalido](evidencias\ejercicio07\04_ArgumentoInvalido.png)
+[Transicion permitida](evidencias/ejercicio07/01_TransaccionPermitida.png)
+[Transicion invalida](evidencias/ejercicio07/02_TransaccionInvvalida.png)
+[No encontrado](evidencias/ejercicio07/03_NoEncontrado.png)
+[Argumento invalido](evidencias/ejercicio07/04_ArgumentoInvalido.png)
 
 #### Dificultad encontrada
 
@@ -390,10 +390,10 @@ Validaciones: se crean las tablas constelaciones y estrellas con nombre no vacio
 
 ### Capturas
 
-[Resumen y constelacion vacia](evidencias\ejercicio08\01_Resumen.png)
-[Referencia inexistente](evidencias\ejercicio08\02_ReferenciaInexistente.png)
-[Primera ejecucion](evidencias\ejercicio08\03_PrimeraEjecucion.png)
-[Segunda ejecucion](evidencias\ejercicio08\04_SegundaEjecucion.png)
+[Resumen y constelacion vacia](evidencias/ejercicio08/01_Resumen.png)
+[Referencia inexistente](evidencias/ejercicio08/02_ReferenciaInexistente.png)
+[Primera ejecucion](evidencias/ejercicio08/03_PrimeraEjecucion.png)
+[Segunda ejecucion](evidencias/ejercicio08/04_SegundaEjecucion.png)
 
 #### Dificultad encontrada
 
@@ -439,13 +439,13 @@ Validaciones: los parametros llegan como texto y se revisan antes de consultar, 
 
 ### Capturas
 
-[Ejemplo del PDF](evidencias\ejercicio09\01_EjemploDelPDF.png)
-[Segunda pagina](evidencias\ejercicio09\02_SegundaPagina.png)
-[Sin coincidencias](evidencias\ejercicio09\03_SinCoincidencias.png)
-[Limites invertidos](evidencias\ejercicio09\04_LimitesInvertidos.png)
-[Paginacion invalida](evidencias\ejercicio09\05_PaginacionInvalida.png)
-[Error 500](evidencias\ejercicio09\06_Error500.png)
-[Estacion en minusculas](evidencias\ejercicio09\07_EstacionMinusculas.png)
+[Ejemplo del PDF](evidencias/ejercicio09/01_EjemploDelPDF.png)
+[Segunda pagina](evidencias/ejercicio09/02_SegundaPagina.png)
+[Sin coincidencias](evidencias/ejercicio09/03_SinCoincidencias.png)
+[Limites invertidos](evidencias/ejercicio09/04_LimitesInvertidos.png)
+[Paginacion invalida](evidencias/ejercicio09/05_PaginacionInvalida.png)
+[Error 500](evidencias/ejercicio09/06_Error500.png)
+[Estacion en minusculas](evidencias/ejercicio09/07_EstacionMinusculas.png)
 
 Prueba del error 500: se creo una copia con "node material_apoyo/preparar.cjs 09 ejercicio09/registros_error.sqlite", se le cambio el nombre a la tabla y se arranco el servidor con "$env:DB_PATH="ejercicio09/registros_error.sqlite"; node ejercicio09/server.js", despues se quito la variable con "Remove-Item Env:DB_PATH" para que el servidor vuelva a usar la base original
 
@@ -504,13 +504,13 @@ Validaciones: nombre tiene que ser texto no vacio despues de trim y los ids ente
 
 #### Capturas
 
-[Registro de D'Angelo](evidencias\ejercicio10\01_RegistroDeDAngelo.png)
-[Busqueda de D'Angelo](evidencias\ejercicio10\02_BusquedaDAngelo.png)
-[Nombre repetido](evidencias\ejercicio10\03_NombreRepetido.png)
-[Peticion correcta despues de un error](evidencias\ejercicio10\04_PeticionCorrectaDespuesDeUnError.png)
-[PATCH con id 999](evidencias\ejercicio10\05_PATCHConID999.png)
-[DELETE con id 999](evidencias\ejercicio10\06_DELETEConID999.png)
-[Entrada invalida](evidencias\ejercicio10\07_EntradaInvalida.png)
+[Registro de D'Angelo](evidencias/ejercicio10/01_RegistroDeDAngelo.png)
+[Busqueda de D'Angelo](evidencias/ejercicio10/02_BusquedaDAngelo.png)
+[Nombre repetido](evidencias/ejercicio10/03_NombreRepetido.png)
+[Peticion correcta despues de un error](evidencias/ejercicio10/04_PeticionCorrectaDespuesDeUnError.png)
+[PATCH con id 999](evidencias/ejercicio10/05_PATCHConID999.png)
+[DELETE con id 999](evidencias/ejercicio10/06_DELETEConID999.png)
+[Entrada invalida](evidencias/ejercicio10/07_EntradaInvalida.png)
 
 ##### Dificultad encontrada
 
